@@ -218,18 +218,6 @@ export const achievements = [
     hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
   },
   {
-    key: "dicoding-kiro", kind: "official", type: "cert",
-    title: "Spec-Driven Development dengan Kiro",
-    issuer: "Dicoding Indonesia",
-    code: "KEXLM29RRZG2",
-    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
-    date: { id: "30 November 2026", en: "November 30, 2026" },
-    valid: { id: "30 November 2029", en: "November 30, 2029" },
-    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
-    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
-    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
-  },
-  {
     key: "aws", kind: "official", type: "cert",
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
@@ -252,6 +240,18 @@ export const achievements = [
     img: "/certificates/oracle-oci-ai.jpg", pdf: "/certificates/oracle-oci-ai.pdf",
     verify: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=0700418c6911fca28fccb3238ff877e414c2907d8dded26b2f057c7e902ca8b6",
     hotspot: [80.2, 59.6, 9.4, 14.2], // QR "scan to verify" di gambar
+  },
+  {
+    key: "dicoding-kiro", kind: "official", type: "cert",
+    title: "Spec-Driven Development dengan Kiro",
+    issuer: "Dicoding Indonesia",
+    code: "KEXLM29RRZG2",
+    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
+    date: { id: "30 November 2026", en: "November 30, 2026" },
+    valid: { id: "30 November 2029", en: "November 30, 2029" },
+    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
+    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
+    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
   },
   {
     key: "oracle", kind: "official", type: "cert",
