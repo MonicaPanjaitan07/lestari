@@ -62,7 +62,7 @@ export const ui = {
     experience: "Pengalaman", experienceSub: "Organisasi dan kepanitiaan.",
     achSub: "Kumpulan sertifikat, penghargaan, dan pelatihan yang aku ikuti.",
     tabs: { official: "Sertifikat resmi", course: "Kursus & pelatihan" },
-    tabNote: { official: "Sertifikasi, kompetisi, dan kepanitiaan.", course: "Sertifikat dari kelas online, mini course, dan bootcamp — bukan sertifikasi resmi." },
+    tabNote: { official: "Sertifikasi, kompetisi, dan kepanitiaan.", course: "Sertifikat keikutsertaan dari mini course dan bootcamp — bukan sertifikasi resmi." },
     languages: "Bahasa", languagesSub: "Bahasa yang aku kuasai.",
     interests: "Minat lain",
    
@@ -108,7 +108,7 @@ export const ui = {
     experience: "Experience", experienceSub: "Organizations and committees.",
     achSub: "A collection of certificates, awards and trainings I've completed.",
     tabs: { official: "Official certificates", course: "Courses & training" },
-    tabNote: { official: "Certifications, competitions and committees.", course: "Certificates from online classes, mini courses and bootcamps — not official certifications." },
+    tabNote: { official: "Certifications, competitions and committees.", course: "Participation certificates from mini courses and bootcamps — not official certifications." },
     languages: "Languages", languagesSub: "Languages I speak.",
     interests: "Other interests",
    
@@ -206,6 +206,30 @@ export const experience = [
 // kind: "official" = sertifikat resmi, "course" = mini course / bootcamp (tab terpisah)
 export const achievements = [
   {
+    key: "dicoding-aws-genai", kind: "official", type: "cert",
+    title: "Belajar Dasar Cloud dan Gen AI di AWS",
+    issuer: "Dicoding Indonesia",
+    code: "JLX1K5D2JP72",
+    tags: ["AWS", "Cloud", "Gen AI"],
+    date: { id: "30 November 2026", en: "November 30, 2026" },
+    valid: { id: "30 November 2029", en: "November 30, 2029" },
+    img: "/certificates/dicoding-aws-genai.jpg", pdf: "/certificates/dicoding-aws-genai.pdf",
+    verify: "https://www.dicoding.com/certificates/JLX1K5D2JP72",
+    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
+  },
+  {
+    key: "dicoding-kiro", kind: "official", type: "cert",
+    title: "Spec-Driven Development dengan Kiro",
+    issuer: "Dicoding Indonesia",
+    code: "KEXLM29RRZG2",
+    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
+    date: { id: "30 November 2026", en: "November 30, 2026" },
+    valid: { id: "30 November 2029", en: "November 30, 2029" },
+    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
+    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
+    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
+  },
+  {
     key: "aws", kind: "official", type: "cert",
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services",
@@ -258,30 +282,6 @@ export const achievements = [
     img: "/certificates/bebras.jpg", pdf: "/certificates/bebras.pdf",
   },
   {
-    key: "dicoding-aws-genai", kind: "course", type: "class",
-    title: "Belajar Dasar Cloud dan Gen AI di AWS",
-    issuer: "Dicoding Indonesia",
-    code: "JLX1K5D2JP72",
-    tags: ["AWS", "Cloud", "Gen AI"],
-    date: { id: "30 November 2026", en: "November 30, 2026" },
-    valid: { id: "30 November 2029", en: "November 30, 2029" },
-    img: "/certificates/dicoding-aws-genai.jpg", pdf: "/certificates/dicoding-aws-genai.pdf",
-    verify: "https://www.dicoding.com/certificates/JLX1K5D2JP72",
-    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
-  },
-  {
-    key: "dicoding-kiro", kind: "course", type: "class",
-    title: "Spec-Driven Development dengan Kiro",
-    issuer: "Dicoding Indonesia",
-    code: "KEXLM29RRZG2",
-    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
-    date: { id: "30 November 2026", en: "November 30, 2026" },
-    valid: { id: "30 November 2029", en: "November 30, 2029" },
-    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
-    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
-    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
-  },
-  {
     key: "dibimbing", kind: "course", type: "bootcamp",
     title: "Data Engineer Bootcamp (DSF 53.0)",
     issuer: "Dibimbing",
@@ -314,7 +314,6 @@ export const achievementTypes = {
   cert: { id: "Sertifikasi", en: "Certification" },
   competition: { id: "Kompetisi", en: "Competition" },
   committee: { id: "Kepanitiaan", en: "Committee" },
-  class: { id: "Kelas online", en: "Online class" },
   bootcamp: { id: "Bootcamp", en: "Bootcamp" },
   mini: { id: "Mini course", en: "Mini course" },
 };
