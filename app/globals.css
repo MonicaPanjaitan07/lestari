@@ -768,3 +768,15 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 .chat-actions .spacer { flex: 1; }
 .chat-reset { background: none; border: 0; padding: 0; color: var(--muted); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .chat-reset:hover { color: var(--accent); }
+
+/* Kontak: kotak ikon penuh warna brand + kartu bernuansa warna */
+.s-github { --b: #24292f; }
+[data-theme="dark"] .s-github { --b: #8b949e; }
+.social { background: linear-gradient(120deg, color-mix(in srgb, var(--b) 8%, var(--card)) 0%, var(--card) 65%); }
+.social:hover { background: color-mix(in srgb, var(--b) 11%, var(--card)); }
+.social .social-ic { background: var(--b); color: #fff; box-shadow: 0 6px 14px -6px var(--b); transition: transform .3s var(--out), box-shadow .3s; }
+.social:hover .social-ic { background: var(--b); transform: rotate(-6deg) scale(1.07); box-shadow: 0 8px 18px -6px var(--b); }
+.s-instagram .social-ic, .s-instagram:hover .social-ic { background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.s-tiktok .social-ic, .s-tiktok:hover .social-ic { background: #111; color: #fff; box-shadow: -2px -2px 0 #25f4ee inset, 2px 2px 0 #fe2c55 inset, 0 6px 14px -6px #fe2c55; }
+.social small { color: var(--b); font-weight: 600; }
+[data-theme="dark"] .social small { color: color-mix(in srgb, var(--b) 70%, #fff); }
