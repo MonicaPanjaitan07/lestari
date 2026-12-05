@@ -77,7 +77,6 @@ export const ui = {
     layoutLabel: "Ganti posisi navigasi", layoutTop: "Navigasi di atas", layoutSide: "Navigasi di samping",
     close: "Tutup", menu: "Menu", lang: "Bahasa", theme: { light: "Terang", dark: "Gelap", nature: "Alam" },
     music: "Musik latar", chat: "Chat lewat WhatsApp",
-    handNote: "lagi cari tempat magang!",
     rights: "Hak cipta dilindungi.",
   },
   en: {
@@ -124,7 +123,6 @@ export const ui = {
     layoutLabel: "Switch navigation position", layoutTop: "Navigation on top", layoutSide: "Navigation on the side",
     close: "Close", menu: "Menu", lang: "Language", theme: { light: "Light", dark: "Dark", nature: "Nature" },
     music: "Background music", chat: "Chat on WhatsApp",
-    handNote: "open for internships!",
     rights: "All rights reserved.",
   },
 };
