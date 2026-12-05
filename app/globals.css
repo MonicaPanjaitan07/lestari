@@ -701,3 +701,14 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 [data-theme="light"] { --fx: var(--accent); }
 [data-theme="light"] .nav-ink { background: #f8e3eb; }
 [data-theme="light"] .nav a.on { color: #a63f68; }
+
+/* tema daun ikut warna Kertas & Mawar (krem + pink mawar) */
+[data-theme="nature"] {
+  --bg: #fbf7f2; --side: #fffdf9; --card: #fffefb; --soft: #f5eee6; --fg: #23253a; --muted: #7b7486;
+  --line: #ece3d8; --line-2: #dfd3c4; --accent: #c2557f; --on-accent: #ffffff; --hi: #f8e8ee;
+  --ok: #c2557f; --verified: #2f4a73; --shadow: 0 1px 2px rgba(80,50,30,.05), 0 6px 18px -10px rgba(80,50,30,.16);
+  --c1: #c2557f; --c2: #2f4a73;
+}
+[data-theme="nature"] .nav-ink { background: #f8e3eb; }
+[data-theme="nature"] .nav a.on { color: #a63f68; }
+[data-theme="nature"] .top-bar { background: linear-gradient(90deg, #f4c0dc, var(--accent)); }
