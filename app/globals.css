@@ -712,3 +712,14 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 [data-theme="nature"] .nav-ink { background: #f8e3eb; }
 [data-theme="nature"] .nav a.on { color: #a63f68; }
 [data-theme="nature"] .top-bar { background: linear-gradient(90deg, #f4c0dc, var(--accent)); }
+
+/* tema gelap ikut nuansa mawar (ungu gelap + pink) */
+[data-theme="dark"] {
+  --bg: #15131c; --side: #1a1722; --card: #1f1b27; --soft: #282231; --fg: #f4eef6; --muted: #a9a0b6;
+  --line: #2d2737; --line-2: #3c3449; --accent: #e889b1; --on-accent: #1a1420; --hi: #2a2232;
+  --ok: #e889b1; --verified: #93c5fd; --shadow: 0 1px 2px rgba(0,0,0,.45);
+  --c1: #e889b1; --c2: #93c5fd; --fx: #e889b1;
+}
+[data-theme="dark"] .nav-ink { background: rgba(232,137,177,.16); }
+[data-theme="dark"] .nav a.on { color: #f6bcd4; }
+[data-theme="dark"] .status { box-shadow: 0 4px 14px -8px rgba(232,137,177,.6); }
