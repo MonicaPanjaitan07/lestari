@@ -1,7 +1,7 @@
 import "./globals.css";
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || "https://lestari-two.vercel.app";
-const desc = "Portofolio Monica Putri Lestari Panjaitan — mahasiswa Teknologi Informasi Institut Teknologi Del. Full-stack developer & UI/UX enthusiast dari Toba, Sumatera Utara.";
+const desc = "Portofolio Monica Putri Lestari Panjaitan — mahasiswa Teknologi Informasi Institut Teknologi Del. Full-Stack Developer, UI/UX Designer & Software Quality Assurance dari Toba, Sumatera Utara.";
 
 export const metadata = {
   metadataBase: new URL(site),

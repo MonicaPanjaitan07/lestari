@@ -14,8 +14,8 @@ export const site = {
     en: ["Open to Internship Opportunities", "Ready to Learn & Grow", "Passionate About Technology", "Eager to Gain Experience", "Ready for New Challenges"],
     id: ["Terbuka untuk Kesempatan Magang", "Siap Belajar & Berkembang", "Bersemangat di Dunia Teknologi", "Ingin Menambah Pengalaman", "Siap Menghadapi Tantangan Baru"],
   },
-  role: { id: "D3 Teknologi Informasi · IT Del", en: "D3 Information Technology · IT Del" },
-  headline: "Web Developer · UI/UX Designer · Software QA",
+  role: { id: "Teknologi Informasi · IT Del", en: "Information Technology · IT Del" },
+  headline: "Full-Stack Developer · UI/UX Designer · Software Quality Assurance",
   email: "monikaapanjaitan07@gmail.com",
   whatsapp: "6281717377269",
   chatText: "Halo Lestari, aku lihat portofoliomu dan mau ngobrol!",
@@ -50,7 +50,7 @@ export const ui = {
       languages: "Bahasa yang sering dipakai", recent: "Repositori terbaru", updated: "diperbarui",
     },
     hi: "Halo, aku Monica",
-    intro: "Mahasiswa D3 Teknologi Informasi di Institut Teknologi Del yang tertarik pada Web Development, UI/UX Design, dan Software Quality Assurance. Lewat proyek tim, pelatihan, dan kompetisi, aku memadukan desain dan kemampuan teknis untuk membuat solusi digital yang mudah dipakai. Saat ini sedang mencari kesempatan magang.",
+    intro: "Mahasiswa Teknologi Informasi di Institut Teknologi Del yang fokus di Full-Stack Development, UI/UX Design, dan Software Quality Assurance. Lewat proyek tim, pelatihan, dan kompetisi, aku memadukan desain dan kemampuan teknis untuk membuat solusi digital yang mudah dipakai. Saat ini sedang mencari kesempatan magang.",
     contactMe: "Hubungi aku",
     skills: "Keahlian", skillsSub: "Teknologi dan alat yang aku gunakan.",
     all: "Semua",
@@ -96,7 +96,7 @@ export const ui = {
       languages: "Most used languages", recent: "Recent repositories", updated: "updated",
     },
     hi: "Hi, I'm Monica",
-    intro: "Diploma 3 Information Technology student at Del Institute of Technology with a strong interest in Web Development, UI/UX Design and Software Quality Assurance. Through team projects, training programs and competitions, I combine design and technical skills to build digital solutions that are easy to use. Currently looking for an internship.",
+    intro: "Information Technology student at Del Institute of Technology focused on Full-Stack Development, UI/UX Design and Software Quality Assurance. Through team projects, training programs and competitions, I combine design and technical skills to build digital solutions that are easy to use. Currently looking for an internship.",
     contactMe: "Contact me",
     skills: "Skills", skillsSub: "Technologies and tools I work with.",
     all: "All",
@@ -129,19 +129,19 @@ export const ui = {
 
 export const about = {
   id: [
-    "Halo! Aku Monica Putri Lestari Panjaitan, biasa dipanggil Lestari. Aku berasal dari Silaen, Toba, dan sekarang kuliah D3 Teknologi Informasi di Institut Teknologi Del (2024 – 2027).",
+    "Halo! Aku Monica Putri Lestari Panjaitan, biasa dipanggil Lestari. Aku berasal dari Silaen, Toba, dan sekarang kuliah Teknologi Informasi di Institut Teknologi Del (2024 – 2027).",
     "Di luar ngoding, aku hampir selalu ditemani lagu-lagu barat, dari NIKI, Taylor Swift, sampai LANY. Tempat impianku itu Swiss: rebahan di rumput hijaunya sambil memandangi gunung, tanpa mikirin deadline. Jadi untuk sekarang, aku lagi kerja keras dan nabung dulu, biar suatu hari bisa benar-benar sampai ke sana.",
     "Soal bikin aplikasi, bagian yang paling aku suka itu desainnya. Biasanya aku mulai dari corat-coret di Figma dulu, baru lanjut ngoding pakai Laravel atau Next.js, terus aku tes pakai Katalon biar nggak ada yang error pas dipakai orang.",
     "Proyek yang udah aku kerjain: Web Firman Taylor buat pesan jahitan online, aplikasi Pardede Catering buat pesan katering, AntreKita buat booking ruang diskusi di perpus kampus (yang ini aku bikin sendiri, ada asisten AI-nya juga!), sama InvoiceGuard, robot UiPath yang bantu ngecek invoice.",
-    "Aku juga udah nyelesain sertifikasi AWS Certified Cloud Practitioner, Oracle AI Database, dan Oracle Cloud AI Foundations. Pernah dapet juara 5 di Pixelnoid Dev Weekend, dan beberapa kali ikut jadi panitia acara kampus.",
+    "Aku juga udah nyelesain sertifikasi AWS Certified Cloud Practitioner, Oracle AI Database, dan Oracle Cloud AI Foundations, plus tiga kelas Dicoding: Python, Cloud & Gen AI di AWS, dan Spec-Driven Development dengan Kiro. Pernah dapet juara 5 di Pixelnoid Dev Weekend, dan beberapa kali ikut jadi panitia acara kampus.",
     "Sekarang aku lagi cari tempat magang buat belajar dari proyek beneran, sambil pelan-pelan nabung buat tiket ke Swiss.",
   ],
   en: [
-    "Hi! I'm Monica Putri Lestari Panjaitan — most people call me Lestari. I'm from Silaen, Toba, and I'm studying for a Diploma 3 in Information Technology at Del Institute of Technology (2024 – 2027).",
+    "Hi! I'm Monica Putri Lestari Panjaitan — most people call me Lestari. I'm from Silaen, Toba, and I'm studying Information Technology at Del Institute of Technology (2024 – 2027).",
     "Outside of code, there's almost always music playing, from NIKI and Taylor Swift to LANY. My dream place is Switzerland: lying on the green grass, looking at the mountains, and not thinking about deadlines for a while. So for now, I'm working hard and saving up, so one day I can actually be there.",
     "When it comes to building apps, design is my favorite part. I usually start by sketching in Figma, then code it with Laravel or Next.js, and test it with Katalon so nothing breaks when people actually use it.",
     "Some projects I've worked on: Web Firman Taylor for ordering tailoring online, the Pardede Catering app for ordering catering, AntreKita for booking discussion rooms at my campus library (built this one solo, with an AI assistant too!), and InvoiceGuard, a UiPath robot that helps check invoices.",
-    "I've also finished the AWS Certified Cloud Practitioner, Oracle AI Database, and Oracle Cloud AI Foundations certifications. I placed 5th at Pixelnoid Dev Weekend, and I've joined the committee for a few campus events.",
+    "I've also finished the AWS Certified Cloud Practitioner, Oracle AI Database, and Oracle Cloud AI Foundations certifications, plus three Dicoding classes: Python, Cloud & Gen AI on AWS, and Spec-Driven Development with Kiro. I placed 5th at Pixelnoid Dev Weekend, and I've joined the committee for a few campus events.",
     "Right now I'm looking for an internship where I can learn from real projects, while slowly saving up for that ticket to Switzerland.",
   ],
 };
@@ -155,7 +155,7 @@ export const languages = [
 export const education = [
   {
     school: "Institut Teknologi Del",
-    detail: { id: "D3 Teknologi Informasi", en: "Diploma 3 in Information Technology" },
+    detail: { id: "Teknologi Informasi", en: "Information Technology" },
     place: "Laguboti, Toba",
     years: "2024 – 2027",
     logo: "/logos/itdel.png",
@@ -206,15 +206,15 @@ export const experience = [
 // kind: "official" = sertifikat resmi, "course" = mini course / bootcamp (tab terpisah)
 export const achievements = [
   {
-    key: "dicoding-aws-genai", kind: "official", type: "cert",
-    title: "Belajar Dasar Cloud dan Gen AI di AWS",
+    key: "dicoding-python", kind: "official", type: "cert",
+    title: "Memulai Pemrograman dengan Python",
     issuer: "Dicoding Indonesia",
-    code: "JLX1K5D2JP72",
-    tags: ["AWS", "Cloud", "Gen AI"],
-    date: { id: "30 November 2026", en: "November 30, 2026" },
-    valid: { id: "30 November 2029", en: "November 30, 2029" },
-    img: "/certificates/dicoding-aws-genai.jpg", pdf: "/certificates/dicoding-aws-genai.pdf",
-    verify: "https://www.dicoding.com/certificates/JLX1K5D2JP72",
+    code: "2VX3V5O64PYQ",
+    tags: ["Python", "Programming"],
+    date: { id: "2 Desember 2026", en: "December 2, 2026" },
+    valid: { id: "2 Desember 2029", en: "December 2, 2029" },
+    img: "/certificates/dicoding-python.jpg", pdf: "/certificates/dicoding-python.pdf",
+    verify: "https://www.dicoding.com/certificates/2VX3V5O64PYQ",
     hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
   },
   {
@@ -230,6 +230,18 @@ export const achievements = [
     hotspot: [26.5, 72.8, 39, 5.6], // posisi tulisan link di gambar (kiri, atas, lebar, tinggi dalam %)
   },
   {
+    key: "dicoding-kiro", kind: "official", type: "cert",
+    title: "Spec-Driven Development dengan Kiro",
+    issuer: "Dicoding Indonesia",
+    code: "KEXLM29RRZG2",
+    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
+    date: { id: "30 November 2026", en: "November 30, 2026" },
+    valid: { id: "30 November 2029", en: "November 30, 2029" },
+    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
+    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
+    hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
+  },
+  {
     key: "oracle-oci-ai", kind: "official", type: "cert",
     title: "Oracle Cloud Infrastructure Certified AI Foundations Associate",
     issuer: "Oracle University",
@@ -242,15 +254,15 @@ export const achievements = [
     hotspot: [80.2, 59.6, 9.4, 14.2], // QR "scan to verify" di gambar
   },
   {
-    key: "dicoding-kiro", kind: "official", type: "cert",
-    title: "Spec-Driven Development dengan Kiro",
+    key: "dicoding-aws-genai", kind: "official", type: "cert",
+    title: "Belajar Dasar Cloud dan Gen AI di AWS",
     issuer: "Dicoding Indonesia",
-    code: "KEXLM29RRZG2",
-    tags: ["Kiro", "Spec-Driven Development", "AI-assisted Development"],
+    code: "JLX1K5D2JP72",
+    tags: ["AWS", "Cloud", "Gen AI"],
     date: { id: "30 November 2026", en: "November 30, 2026" },
     valid: { id: "30 November 2029", en: "November 30, 2029" },
-    img: "/certificates/dicoding-kiro.jpg", pdf: "/certificates/dicoding-kiro.pdf",
-    verify: "https://www.dicoding.com/certificates/KEXLM29RRZG2",
+    img: "/certificates/dicoding-aws-genai.jpg", pdf: "/certificates/dicoding-aws-genai.pdf",
+    verify: "https://www.dicoding.com/certificates/JLX1K5D2JP72",
     hotspot: [68.8, 65.9, 22, 17.8], // QR + link verifikasi di gambar
   },
   {
@@ -334,6 +346,7 @@ export const skills = [
   { name: "React", group: "web", icon: "react/react-original" },
   { name: "TypeScript", group: "web", icon: "typescript/typescript-original" },
   { name: "Tailwind CSS", group: "web", icon: "tailwindcss/tailwindcss-original" },
+  { name: "Python", group: "data", icon: "python/python-original" },
   { name: "MySQL", group: "data", icon: "mysql/mysql-original" },
   { name: "PostgreSQL", group: "data", icon: "postgresql/postgresql-original" },
   { name: "Oracle Database", group: "data", icon: "oracle/oracle-original" },
