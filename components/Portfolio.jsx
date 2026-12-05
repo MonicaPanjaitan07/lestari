@@ -51,7 +51,7 @@ function SecTitle({ icon: Icon, title, sub, i }) {
 
 function CertCard({ c, L, T, onOpen, i }) {
   return (
-    <button className={`cert-card rv${c.kind === "course" ? " course" : ""}`} style={{ "--i": i }} onClick={() => onOpen(c)}>
+    <button className={`cert-card rv${c.kind === "course" ? " course" : ""}`} data-type={c.type} style={{ "--i": i }} onClick={() => onOpen(c)}>
       <div className="cert-img">
         <img src={c.img} alt="" loading="lazy" />
         {c.kind === "course" && <span className="cert-ribbon"><BookOpen size={12} /> {L(achievementTypes[c.type])}</span>}
@@ -90,7 +90,7 @@ function HomePage({ T, L, go, openCert }) {
     <>
       <section className="hero">
         <div className="hero-top rv" style={{ "--i": 0 }}>
-          <h1 className="hi">{T.hi}<NameIcon /></h1>
+          <h1 className="hi"><span className="hi-text">{T.hi}</span><NameIcon /></h1>
           {site.cv && <a className="btn" href={site.cv} download><FileDown size={15} /> CV</a>}
         </div>
         <ul className="hero-meta rv" style={{ "--i": 1 }}>
@@ -102,6 +102,12 @@ function HomePage({ T, L, go, openCert }) {
         <div className="hero-actions rv" style={{ "--i": 3 }}>
           <a href="#contact" className="btn solid" onClick={(e) => go("contact", e)}>{T.contactMe} <ArrowRight size={15} /></a>
           <a href="#about" className="btn" onClick={(e) => go("about", e)}>{T.nav.about}</a>
+          {T.handNote && (
+            <span className="hand-note" aria-hidden="true">
+              <svg viewBox="0 0 60 40" width="46" height="30"><path d="M56 30 C 40 34, 18 30, 8 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><path d="M3 18 L8 11 L15 15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {T.handNote}
+            </span>
+          )}
         </div>
       </section>
 
@@ -118,7 +124,7 @@ function HomePage({ T, L, go, openCert }) {
         </div>
         <ul className="skills rv" style={{ "--i": 6 }} key={filter}>
           {shown.map((s, i) => (
-            <li key={L(s.name)} style={{ "--j": i }}>
+            <li key={L(s.name)} data-g={s.group} style={{ "--j": i }}>
               {s.icon
                 ? <img src={`${DEVICON}${s.icon}.svg`} alt="" className={s.invert ? "invert" : ""} loading="lazy" />
                 : s.lucide && SKILL_ICON[s.lucide]
@@ -363,7 +369,7 @@ function ProjectsPage({ T, L }) {
       <PageHead title={T.nav.projects} sub={T.projSub} />
       <div className="proj-grid">
         {projects.map((p, i) => (
-          <article key={p.key} className="proj rv" style={{ "--i": i + 1 }}>
+          <article key={p.key} className="proj rv" data-n={i % 4} style={{ "--i": i + 1 }}>
             <button className="proj-cover" onClick={() => setOpen(p)} aria-label={`${T.details}: ${p.title}`}>
               {p.image ? <img src={p.image} alt="" loading="lazy" /> : (
                 <div className="proj-ph"><Layers size={20} /><span>{p.title}</span></div>

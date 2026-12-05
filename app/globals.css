@@ -1,10 +1,11 @@
 /* ───────── Tema ─────────
    data-theme: light | dark | nature (ikon daun, warna biru lembut). Ganti warna di sini. */
 :root, [data-theme="light"] {
-  --bg: #fafafa; --side: #ffffff; --card: #ffffff; --soft: #f4f4f5; --fg: #18181b; --muted: #71717a;
-  --line: #e4e4e7; --line-2: #d4d4d8; --accent: #18181b; --on-accent: #fafafa; --hi: #f4f4f5;
-  --ok: #16a34a; --verified: #3b82f6; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px -8px rgba(0,0,0,.08);
-  color-scheme: light;
+  /* Kertas & Mawar: krem hangat, tinta navy, aksen pink mawar */
+  --bg: #fbf7f2; --side: #fffdf9; --card: #fffefb; --soft: #f5eee6; --fg: #23253a; --muted: #7b7486;
+  --line: #ece3d8; --line-2: #dfd3c4; --accent: #c2557f; --on-accent: #ffffff; --hi: #f8e8ee;
+  --ok: #c2557f; --verified: #2f4a73; --shadow: 0 1px 2px rgba(80,50,30,.05), 0 6px 18px -10px rgba(80,50,30,.16);
+  --accent2: #2f4a73; --mark: rgba(232,139,189,.32);
 }
 [data-theme="dark"] {
   --bg: #0b0b0d; --side: #0f0f12; --card: #141418; --soft: #1b1b20; --fg: #f4f4f5; --muted: #a1a1aa;
@@ -696,3 +697,55 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 
 /* Teks About: huruf biasa (Inter), jarak baris normal */
 .about-text { font-size: 1rem; line-height: 1.6; gap: .9rem; letter-spacing: normal; }
+
+
+/* ===================== Kertas & Mawar: detail tambahan (tema terang) ===================== */
+:root { --accent2: #2f4a73; --mark: rgba(232,139,189,.32); }
+[data-theme="dark"] { --accent2: #93c5fd; --mark: rgba(232,139,189,.22); }
+[data-theme="nature"] { --accent2: #d16ba5; --mark: rgba(147,197,253,.35); }
+
+/* tekstur kertas: titik halus */
+[data-theme="light"] body { background-image: radial-gradient(circle at 1px 1px, rgba(120,90,60,.07) 1px, transparent 0); background-size: 18px 18px; }
+[data-theme="light"] .nav-ink { background: #f8e3eb; }
+[data-theme="light"] .nav a.on { color: #a63f68; }
+[data-theme="light"] .headline { color: var(--accent2); }
+[data-theme="light"] .btn.solid { box-shadow: 0 6px 16px -8px var(--accent); }
+[data-theme="light"] .status { background: color-mix(in srgb, var(--accent) 9%, var(--card)); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); color: #a63f68; }
+
+/* stabilo di nama */
+.hero-top h1.hi .hi-text { background: linear-gradient(transparent 64%, var(--mark) 64%, var(--mark) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* judul bagian: garis putus-putus ke kanan */
+.sec-title h2::after { content: ""; flex: 1; height: 1px; margin-left: .7rem; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 11px); }
+.sec-title h2 svg { color: var(--accent); }
+
+/* catatan tulisan tangan */
+.hero-actions { align-items: center; }
+.hand-note { display: inline-flex; align-items: center; gap: .2rem; margin-left: .4rem; font-family: var(--sign); font-size: 1.45rem; line-height: 1; color: var(--accent); transform: rotate(-4deg); transform-origin: left center; }
+.hand-note svg { margin-top: -.6rem; }
+@media (max-width: 560px) { .hand-note { margin-left: 0; font-size: 1.3rem; } }
+
+/* chip skill berwarna per kelompok */
+.skills li[data-g] { --g: var(--accent); background: color-mix(in srgb, var(--g) 10%, var(--card)); border-color: color-mix(in srgb, var(--g) 28%, var(--line)); }
+.skills li[data-g]:hover { border-color: color-mix(in srgb, var(--g) 55%, var(--line)); }
+.skills li[data-g="web"] { --g: #3b6fb0; }
+.skills li[data-g="data"] { --g: #2f8a8a; }
+.skills li[data-g="design"] { --g: #c2557f; }
+.skills li[data-g="auto"] { --g: #d9822b; }
+.skills li[data-g="tools"] { --g: #6b6f80; }
+.skills li[data-g="testing"] { --g: #3f9a5b; }
+.skills li[data-g="soft"] { --g: #8a63c4; }
+
+/* kartu bergaris warna */
+.cert-card { border-top: 3px solid var(--stripe, var(--accent)); }
+.cert-card[data-type="cert"] { --stripe: var(--accent2); }
+.cert-card[data-type="competition"] { --stripe: #d9a52b; }
+.cert-card[data-type="committee"] { --stripe: #3f9a5b; }
+.cert-card.course { --stripe: var(--accent); border-top-style: solid; }
+.proj { border-top: 3px solid var(--stripe, var(--accent)); }
+.proj[data-n="0"] { --stripe: var(--accent); }
+.proj[data-n="1"] { --stripe: var(--accent2); }
+.proj[data-n="2"] { --stripe: #d9a52b; }
+.proj[data-n="3"] { --stripe: #3f9a5b; }
+
+[data-theme="light"] { --fx: var(--accent); }
