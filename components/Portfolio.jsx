@@ -390,10 +390,7 @@ function ProjectsPage({ T, L }) {
 }
 
 function ContactPage({ T }) {
-  const [name, setName] = useState("");
-  const [msg, setMsg] = useState("");
   const [copied, setCopied] = useState(false);
-  const body = `${msg}${name ? `\n\n— ${name}` : ""}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(site.email); } catch {}
     setCopied(true); setTimeout(() => setCopied(false), 1600);
@@ -423,19 +420,75 @@ function ContactPage({ T }) {
       <hr className="rule" />
 
       <section>
-        <SecTitle icon={Mail} title={T.sendMsg} sub={T.sendMsgSub} i={8} />
-        <form className="form rv" style={{ "--i": 9 }} onSubmit={(e) => e.preventDefault()}>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={T.yourName} aria-label={T.yourName} />
-          <textarea value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={T.yourMsg} aria-label={T.yourMsg} rows={5} />
-          <div className="form-actions">
-            <a className={`btn solid${msg.trim() ? "" : " disabled"}`} aria-disabled={!msg.trim()} {...ext}
-              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(body)}`}><WhatsAppIcon size={15} /> {T.viaWa}</a>
-            <a className={`btn${msg.trim() ? "" : " disabled"}`} aria-disabled={!msg.trim()}
-              href={`mailto:${site.email}?subject=${encodeURIComponent(`Halo Lestari${name ? ` — ${name}` : ""}`)}&body=${encodeURIComponent(body)}`}><Mail size={15} /> {T.viaMail}</a>
-          </div>
-        </form>
+        <SecTitle icon={MessagesSquare} title={T.sendMsg} sub={T.sendMsgSub} i={8} />
+        <ChatRoom T={T} />
       </section>
     </>
+  );
+}
+
+// Ruang obrolan kecil: pengunjung pilih topik dulu, lalu pesannya dikirim lewat WhatsApp/email.
+const TOPIC_ICON = { project: Briefcase, intern: GraduationCap, hi: Sparkles, ask: MessagesSquare };
+function ChatRoom({ T }) {
+  const c = T.chatRoom;
+  const [topic, setTopic] = useState(null);
+  const [typing, setTyping] = useState(false);
+  const [name, setName] = useState("");
+  const [msg, setMsg] = useState("");
+  const end = useRef(null);
+  const t = c.topics.find((x) => x.key === topic);
+  const pick = (k) => {
+    setTopic(k); setTyping(true);
+    setTimeout(() => setTyping(false), reduced() ? 0 : 900);
+  };
+  const reset = () => { setTopic(null); setTyping(false); };
+  useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [topic, typing]);
+  const ready = !!(t && msg.trim());
+  const body = t ? `[${t.label}]\n${msg}${name ? `\n\n— ${name}` : ""}` : "";
+  const subject = t ? `${t.label}${name ? ` — ${name}` : ""}` : "";
+  const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+  return (
+    <div className="chat rv" style={{ "--i": 9 }}>
+      <div className="chat-head">
+        <img src={site.avatar || site.photo} alt="" />
+        <div><strong>{site.short}</strong><small><i aria-hidden="true" />{c.status}</small></div>
+      </div>
+
+      <div className="chat-body">
+        <p className="chat-day">{c.today}</p>
+        <div className="bubble me-not"><span>{c.hello}</span></div>
+        <div className="bubble me-not"><span>{c.ask}</span><time>{now}</time></div>
+
+        {!topic && (
+          <div className="chat-topics">
+            {c.topics.map((x) => {
+              const I = TOPIC_ICON[x.key];
+              return <button key={x.key} type="button" onClick={() => pick(x.key)}><I size={15} /> {x.label}</button>;
+            })}
+          </div>
+        )}
+
+        {t && <div className="bubble me"><span>{t.label}</span></div>}
+        {t && typing && <div className="bubble me-not typing" aria-label="…"><span><i /><i /><i /></span></div>}
+        {t && !typing && <div className="bubble me-not"><span>{t.reply}</span></div>}
+        <div ref={end} />
+      </div>
+
+      {t && !typing && (
+        <form className="chat-compose" onSubmit={(e) => e.preventDefault()}>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={T.yourName} aria-label={T.yourName} />
+          <textarea value={msg} onChange={(e) => setMsg(e.target.value)} placeholder={t.placeholder} aria-label={T.yourMsg} rows={3} />
+          <div className="chat-actions">
+            <button type="button" className="chat-reset" onClick={reset}>{c.change}</button>
+            <span className="spacer" />
+            <a className={`btn small${ready ? "" : " disabled"}`} aria-disabled={!ready}
+              href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}><Mail size={14} /> {T.viaMail}</a>
+            <a className={`btn solid small${ready ? "" : " disabled"}`} aria-disabled={!ready} {...ext}
+              href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(body)}`}><WhatsAppIcon size={14} /> {T.viaWa}</a>
+          </div>
+        </form>
+      )}
+    </div>
   );
 }
 

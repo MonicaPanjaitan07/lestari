@@ -723,3 +723,48 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 [data-theme="dark"] .nav-ink { background: rgba(232,137,177,.16); }
 [data-theme="dark"] .nav a.on { color: #f6bcd4; }
 [data-theme="dark"] .status { box-shadow: 0 4px 14px -8px rgba(232,137,177,.6); }
+
+/* ───────── Kontak: ikon berwarna sesuai brand ───────── */
+.social { --b: var(--accent); }
+.s-email { --b: #ea4335; } .s-whatsapp { --b: #25d366; } .s-linkedin { --b: #0a66c2; }
+.s-instagram { --b: #e1306c; } .s-github { --b: #6e5494; } .s-tiktok { --b: #fe2c55; }
+.social .social-ic { background: color-mix(in srgb, var(--b) 13%, var(--card)); color: var(--b); }
+.social:hover { border-color: color-mix(in srgb, var(--b) 45%, var(--line)); }
+.social:hover .social-ic { background: var(--b); color: #fff; }
+.s-instagram:hover .social-ic { background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.s-tiktok:hover .social-ic { background: #111; color: #fff; box-shadow: -2px -2px 0 #25f4ee inset, 2px 2px 0 #fe2c55 inset; }
+.social:hover .social-go { color: var(--b); }
+
+/* ───────── Ruang obrolan ───────── */
+.chat { border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; max-width: 42rem; }
+.chat-head { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.chat-head img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.chat-head strong { display: block; font-size: .92rem; }
+.chat-head small { display: flex; align-items: center; gap: .35rem; font-size: .74rem; color: var(--muted); }
+.chat-head small i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+.chat-body { display: flex; flex-direction: column; gap: .4rem; padding: 1rem; min-height: 12rem; max-height: 26rem; overflow-y: auto;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 0); background-size: 16px 16px; }
+.chat-day { align-self: center; font-size: .7rem; color: var(--muted); background: var(--soft); padding: .15rem .6rem; border-radius: 999px; margin-bottom: .3rem; }
+.bubble { display: flex; max-width: 85%; animation: bub .35s var(--out) both; }
+.bubble span { padding: .55rem .8rem; border-radius: 14px; font-size: .9rem; line-height: 1.45; }
+.bubble time { align-self: flex-end; font-size: .66rem; color: var(--muted); margin: 0 .35rem; }
+.bubble.me-not { align-self: flex-start; }
+.bubble.me-not span { background: var(--soft); border-bottom-left-radius: 4px; }
+.bubble.me { align-self: flex-end; }
+.bubble.me span { background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+.bubble.typing span { display: inline-flex; gap: 4px; padding: .7rem .8rem; }
+.bubble.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.bubble.typing i:nth-child(2) { animation-delay: .15s; } .bubble.typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes bub { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+@keyframes blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.chat-topics { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .35rem; animation: bub .4s .15s var(--out) both; }
+.chat-topics button { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--card); color: var(--accent); font-size: .84rem; font-weight: 550; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.chat-topics button:hover { background: var(--accent); color: var(--on-accent); }
+.chat-topics button:active { transform: scale(.97); }
+.chat-compose { display: grid; gap: .5rem; padding: .8rem 1rem 1rem; border-top: 1px solid var(--line); animation: bub .35s var(--out) both; }
+.chat-compose input, .chat-compose textarea { width: 100%; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); resize: vertical; outline: none; font: inherit; color: inherit; transition: border-color .2s; }
+.chat-compose input:focus, .chat-compose textarea:focus { border-color: var(--accent); }
+.chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.chat-actions .spacer { flex: 1; }
+.chat-reset { background: none; border: 0; padding: 0; color: var(--muted); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.chat-reset:hover { color: var(--accent); }
