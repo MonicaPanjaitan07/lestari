@@ -950,7 +950,10 @@ main.swap-in .page { animation: unblur .4s var(--out); }
 .bt-link:focus-visible { outline: 2px solid var(--b); outline-offset: 2px; }
 .bt-copy { position: absolute; z-index: 2; top: 1.2rem; right: 1.2rem; display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .7rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--b) 35%, var(--line)); background: var(--card); color: var(--fg); font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .bt-copy:hover { background: var(--b); color: #fff; }
-@media (min-width: 900px) { .bento { grid-template-columns: repeat(4, 1fr); } }
+.bento .bt { min-height: 175px; padding: 1.3rem; }
+.bento .bt-ic { width: 48px; height: 48px; border-radius: 14px; }
+.bento .bt-txt strong { font-size: 1.02rem; }
+@media (min-width: 900px) { .bento { gap: 1rem; } .bento .bt { min-height: 190px; } }
 @media (max-width: 400px) { .bt-txt strong { font-size: .85rem; } .bt.big .bt-txt strong { font-size: .98rem; } }
 
 .chat-cta { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 20px; color: var(--on-accent);
