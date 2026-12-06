@@ -418,11 +418,10 @@ function ContactPage({ T, go }) {
       <div className="bento">
         {socials.map((s, i) => {
           const Icon = SOCIAL_ICON[s.key];
-          const big = s.key === "email" || s.key === "whatsapp";
           return (
-            <div key={s.key} className={`bt rv s-${s.key}${big ? " big" : ""}`} style={{ "--i": 2 + i }}>
-              <span className="bt-mark" aria-hidden="true"><Icon size={big ? 150 : 110} /></span>
-              <span className="bt-ic"><Icon size={big ? 22 : 19} /></span>
+            <div key={s.key} className={`bt rv s-${s.key}`} style={{ "--i": 2 + i }}>
+              <span className="bt-mark" aria-hidden="true"><Icon size={130} /></span>
+              <span className="bt-ic"><Icon size={21} /></span>
               <span className="bt-txt"><small>{s.label}</small><strong>{s.value}</strong></span>
               <span className="bt-cta">{T.socialCta[s.key]} <ArrowUpRight size={15} /></span>
               <a href={s.href} {...ext} className="bt-link" aria-label={`${s.label}: ${s.value}`} />
@@ -435,12 +434,6 @@ function ContactPage({ T, go }) {
           );
         })}
       </div>
-
-      <a href="#chat" className="chat-cta rv" style={{ "--i": 9 }} onClick={(e) => go("chat", e)}>
-        <span className="cc-bubbles" aria-hidden="true"><i /><i /><i /></span>
-        <span className="cc-txt"><strong>{T.chatCta.title}</strong><small>{T.chatCta.sub}</small></span>
-        <span className="cc-go">{T.nav.chat} <ArrowRight size={15} /></span>
-      </a>
     </>
   );
 }
