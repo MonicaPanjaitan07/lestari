@@ -406,54 +406,41 @@ function useWib() {
 }
 
 function ContactPage({ T, go }) {
-  const h = T.hub;
-  const wib = useWib();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(site.email); } catch {}
     setCopied(true); setTimeout(() => setCopied(false), 1600);
   };
-  const toRoom = (e) => go("chat", e);
   return (
     <>
       <PageHead title={T.nav.contact} sub={T.contactSub} />
-      <section className="contact-hub">
-        <div className="hub-card rv" style={{ "--i": 1 }}>
-          <div className="hub-top">
-            <span className="hub-ava"><img src={site.avatar || site.photo} alt="" /><i className={wib.awake ? "on" : ""} aria-hidden="true" /></span>
-            <span className="hub-badge"><i aria-hidden="true" />{h.badge}</span>
-          </div>
-          <h3>{h.title}</h3>
-          <p>{h.text}</p>
-          <ul className="hub-meta">
-            <li><MapPin size={15} /> {h.where}</li>
-            <li><Clock size={15} /> <b className="mono">{wib.time}</b> WIB · {wib.awake ? h.awake : h.asleep}</li>
-            <li><Languages size={15} /> {h.langs}</li>
-          </ul>
-          <div className="hub-actions">
-            <button type="button" className="btn solid small" onClick={toRoom}><MessagesSquare size={14} /> {h.toRoom}</button>
-            <button type="button" className="btn ghost small" onClick={copy}>
-              {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? T.copied : `${T.copy} email`}
-            </button>
-          </div>
-        </div>
+      <SecTitle icon={Send} title={T.findMe} i={1} />
+      <div className="bento">
+        {socials.map((s, i) => {
+          const Icon = SOCIAL_ICON[s.key];
+          const big = s.key === "email" || s.key === "whatsapp";
+          return (
+            <div key={s.key} className={`bt rv s-${s.key}${big ? " big" : ""}`} style={{ "--i": 2 + i }}>
+              <span className="bt-mark" aria-hidden="true"><Icon size={big ? 150 : 110} /></span>
+              <span className="bt-ic"><Icon size={big ? 22 : 19} /></span>
+              <span className="bt-txt"><small>{s.label}</small><strong>{s.value}</strong></span>
+              <span className="bt-cta">{T.socialCta[s.key]} <ArrowUpRight size={15} /></span>
+              <a href={s.href} {...ext} className="bt-link" aria-label={`${s.label}: ${s.value}`} />
+              {s.key === "email" && (
+                <button type="button" className="bt-copy" onClick={copy} aria-label={`${T.copy} email`}>
+                  {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? T.copied : T.copy}
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
 
-        <div className="hub-socials">
-          <p className="hub-label rv" style={{ "--i": 2 }}><Send size={14} /> {T.findMe}</p>
-          <div className="social-grid">
-            {socials.map((s, i) => {
-              const Icon = SOCIAL_ICON[s.key];
-              return (
-                <a key={s.key} href={s.href} {...ext} className={`social rv s-${s.key}`} style={{ "--i": 3 + i }}>
-                  <span className="social-ic"><Icon size={18} /></span>
-                  <span className="social-txt"><small>{s.label}</small><strong>{s.value}</strong></span>
-                  <ArrowUpRight size={16} className="social-go" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <a href="#chat" className="chat-cta rv" style={{ "--i": 9 }} onClick={(e) => go("chat", e)}>
+        <span className="cc-bubbles" aria-hidden="true"><i /><i /><i /></span>
+        <span className="cc-txt"><strong>{T.chatCta.title}</strong><small>{T.chatCta.sub}</small></span>
+        <span className="cc-go">{T.nav.chat} <ArrowRight size={15} /></span>
+      </a>
     </>
   );
 }
