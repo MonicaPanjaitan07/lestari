@@ -890,7 +890,7 @@ export default function Portfolio() {
             {Nav}
             <hr className="rule thin" />
             <div className="side-foot">
-              <p>© 2026 {site.short}. {T.rights}</p>
+              <p>© 2026 {site.name}. {T.rights}</p>
             </div>
           </aside>
         ) : (
