@@ -34,7 +34,7 @@ export const socials = [
 
 export const ui = {
   id: {
-    nav: { home: "Beranda", about: "Tentang", achievements: "Pencapaian", projects: "Proyek", dashboard: "Dashboard", contact: "Kontak" },
+    nav: { home: "Beranda", about: "Tentang", achievements: "Pencapaian", projects: "Proyek", dashboard: "Dashboard", contact: "Kontak", chat: "Ruang Sapa" },
     dash: {
       sub: "Statistik pengunjung portofolio ini dan aktivitas GitHub-ku, diperbarui otomatis.",
       visitors: "Analitik Pengunjung", visitorsSub: "Siapa saja yang mampir ke portofolio ini.",
@@ -106,7 +106,7 @@ export const ui = {
     rights: "Hak cipta dilindungi.",
   },
   en: {
-    nav: { home: "Home", about: "About", achievements: "Achievements", projects: "Projects", dashboard: "Dashboard", contact: "Contact" },
+    nav: { home: "Home", about: "About", achievements: "Achievements", projects: "Projects", dashboard: "Dashboard", contact: "Contact", chat: "Hello Room" },
     dash: {
       sub: "Visitor statistics for this portfolio and my GitHub activity, updated automatically.",
       visitors: "Visitor Analytics", visitorsSub: "Who's been stopping by this portfolio.",
