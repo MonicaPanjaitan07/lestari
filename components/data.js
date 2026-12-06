@@ -71,12 +71,8 @@ export const ui = {
     projSub: "Proyek yang pernah aku kerjakan, sebagian besar bersama tim.",
     details: "Lihat detail", overview: "Tentang proyek", features: "Fitur utama", screens: "Tampilan aplikasi", team: "Anggota kelompok", role: "Peran", demo: "Demo", code: "Kode", visit: "Kunjungi web", live: "Live", livePreview: "Coba langsung", liveSub: "Ini web aslinya yang sedang online — bisa langsung dicoba di sini.", openTab: "Buka di tab baru",
     contactSub: "Yuk terhubung. Pilih cara yang paling nyaman buat kamu.", findMe: "Temukan aku di",
-    hub: {
-      badge: "Terbuka untuk magang", title: "Lagi cari tempat magang & proyek seru",
-      text: "Kalau kamu punya proyek web, butuh desain UI/UX, atau lagi buka lowongan magang, aku senang banget diajak ngobrol.",
-      where: "Toba, Sumatera Utara", awake: "lagi online", asleep: "lagi istirahat", toRoom: "Masuk Ruang Sapa",
-      langs: "Bahasa Indonesia & English",
-    },
+    socialCta: { email: "Kirim email", whatsapp: "Chat sekarang", linkedin: "Lihat profil", github: "Lihat repo", instagram: "Follow", tiktok: "Follow" },
+    chatCta: { title: "Mau ngobrol langsung di sini?", sub: "Tinggalkan pesan di Ruang Sapa, nanti aku balas di sana juga." },
     sapa: {
       title: "Ruang Sapa", sub: "Ngobrol langsung sama aku di sini. Pesanmu tersimpan, dan balasanku nanti muncul di ruang ini juga.",
       private: "Privat", topicsTitle: "Topik obrolan",
@@ -143,12 +139,8 @@ export const ui = {
     projSub: "Projects I've worked on, mostly as part of a team.",
     details: "View details", overview: "About the project", features: "Key features", screens: "App screens", team: "Team members", role: "Role", demo: "Demo", code: "Code", visit: "Visit site", live: "Live", livePreview: "Try it live", liveSub: "This is the real, deployed site — you can try it right here.", openTab: "Open in new tab",
     contactSub: "Let's get in touch. Pick whichever way feels easiest for you.", findMe: "Find me on",
-    hub: {
-      badge: "Open to internships", title: "Looking for an internship & fun projects",
-      text: "If you have a web project, need UI/UX design, or have an internship opening, I'd love to talk.",
-      where: "Toba, North Sumatra", awake: "online", asleep: "resting", toRoom: "Enter the Hello Room",
-      langs: "Indonesian & English",
-    },
+    socialCta: { email: "Send an email", whatsapp: "Chat now", linkedin: "View profile", github: "See repos", instagram: "Follow", tiktok: "Follow" },
+    chatCta: { title: "Want to chat right here?", sub: "Leave a message in the Hello Room and I'll reply there too." },
     sapa: {
       title: "Hello Room", sub: "Chat with me right here. Your messages are saved, and my replies will show up in this room too.",
       private: "Private", topicsTitle: "Topics",
