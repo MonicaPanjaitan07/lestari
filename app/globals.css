@@ -923,3 +923,49 @@ main.swap-in .page { animation: unblur .4s var(--out); }
   .inbox-thread { display: flex; }
   .inbox-backbtn { display: none !important; }
 }
+
+/* ───────── Kontak: bento media sosial ───────── */
+.bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.bt { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; gap: .6rem; min-height: 150px; padding: 1.1rem; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--b) 28%, var(--line));
+  background: radial-gradient(130% 90% at 100% 100%, color-mix(in srgb, var(--b) 22%, transparent), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--b) 7%, var(--card)), var(--card));
+  box-shadow: var(--shadow); transition: transform .35s var(--out), box-shadow .35s, border-color .25s; }
+.bt.big { grid-column: span 2; min-height: 190px; padding: 1.4rem; }
+.bt:hover { transform: translateY(-4px); border-color: var(--b); box-shadow: 0 18px 36px -20px var(--b); }
+.bt-mark { position: absolute; right: -18px; bottom: -22px; z-index: -1; color: var(--b); opacity: .12; transform: rotate(-12deg); transition: transform .6s var(--out), opacity .3s; line-height: 0; }
+.bt:hover .bt-mark { transform: rotate(-4deg) scale(1.08); opacity: .2; }
+.bt-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: var(--b); box-shadow: 0 8px 16px -8px var(--b); transition: transform .35s var(--out); }
+.bt.big .bt-ic { width: 52px; height: 52px; border-radius: 15px; }
+.bt:hover .bt-ic { transform: rotate(-8deg) scale(1.06); }
+.s-instagram .bt-ic { background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.s-tiktok .bt-ic { background: #111; box-shadow: -2px -2px 0 #25f4ee inset, 2px 2px 0 #fe2c55 inset, 0 8px 16px -8px #fe2c55; }
+.bt-txt { display: grid; min-width: 0; }
+.bt-txt small { font-size: .74rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--b); }
+[data-theme="dark"] .bt-txt small { color: color-mix(in srgb, var(--b) 70%, #fff); }
+.bt-txt strong { font-size: .95rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt.big .bt-txt strong { font-size: 1.15rem; }
+.bt-cta { margin-top: auto; display: inline-flex; align-items: center; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); transition: color .2s, gap .25s var(--out); }
+.bt:hover .bt-cta { color: var(--fg); gap: .55rem; }
+.bt-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.bt-link:focus-visible { outline: 2px solid var(--b); outline-offset: 2px; }
+.bt-copy { position: absolute; z-index: 2; top: 1.2rem; right: 1.2rem; display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .7rem; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--b) 35%, var(--line)); background: var(--card); color: var(--fg); font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.bt-copy:hover { background: var(--b); color: #fff; }
+@media (min-width: 900px) { .bento { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 400px) { .bt-txt strong { font-size: .85rem; } .bt.big .bt-txt strong { font-size: .98rem; } }
+
+.chat-cta { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: 1.1rem 1.3rem; border-radius: 20px; color: var(--on-accent);
+  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #4f7cac)); box-shadow: 0 18px 36px -22px var(--accent); transition: transform .35s var(--out); }
+.chat-cta:hover { transform: translateY(-3px); }
+.cc-bubbles { position: relative; width: 54px; height: 44px; flex: none; }
+.cc-bubbles i { position: absolute; border-radius: 12px; background: rgba(255,255,255,.9); }
+.cc-bubbles i:nth-child(1) { left: 0; top: 0; width: 34px; height: 20px; border-bottom-left-radius: 4px; animation: ccb 3s ease-in-out infinite; }
+.cc-bubbles i:nth-child(2) { right: 0; bottom: 0; width: 30px; height: 18px; border-bottom-right-radius: 4px; background: rgba(255,255,255,.55); animation: ccb 3s 1.5s ease-in-out infinite; }
+.cc-bubbles i:nth-child(3) { left: 8px; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); box-shadow: 7px 0 0 var(--accent), 14px 0 0 var(--accent); }
+@keyframes ccb { 50% { transform: translateY(-3px); } }
+.cc-txt { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+.cc-txt strong { font-size: 1rem; }
+.cc-txt small { font-size: .82rem; opacity: .85; }
+.cc-go { flex: none; display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .9rem; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--accent); font-size: .84rem; font-weight: 650; transition: gap .25s var(--out); }
+.chat-cta:hover .cc-go { gap: .6rem; }
+@media (max-width: 560px) { .chat-cta { flex-wrap: wrap; } .cc-go { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .cc-bubbles i { animation: none !important; } }
