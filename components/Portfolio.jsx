@@ -16,8 +16,8 @@ import {
   skillGroups, skills, interests, projects,
 } from "./data";
 
-const PAGES = ["home", "about", "dashboard", "achievements", "projects", "contact"];
-const NAV_ICON = { home: Home, about: User, achievements: Award, projects: FolderGit2, dashboard: LayoutGrid, contact: Mail };
+const PAGES = ["home", "about", "dashboard", "achievements", "projects", "contact", "chat"];
+const NAV_ICON = { home: Home, about: User, achievements: Award, projects: FolderGit2, dashboard: LayoutGrid, contact: Mail, chat: MessagesSquare };
 const THEMES = [["light", Sun], ["dark", Moon], ["nature", Leaf]];
 const SOCIAL_ICON = { email: Mail, whatsapp: WhatsAppIcon, linkedin: Linkedin, github: Github, instagram: Instagram, tiktok: TikTokIcon };
 const SKILL_ICON = { Database, Workflow, PenTool, MousePointerClick, MessagesSquare, Users, Bot, Sparkles, Regex, Bug };
@@ -405,7 +405,7 @@ function useWib() {
   return { time, awake: h >= 7 && h < 23 };
 }
 
-function ContactPage({ T }) {
+function ContactPage({ T, go }) {
   const h = T.hub;
   const wib = useWib();
   const [copied, setCopied] = useState(false);
@@ -413,7 +413,7 @@ function ContactPage({ T }) {
     try { await navigator.clipboard.writeText(site.email); } catch {}
     setCopied(true); setTimeout(() => setCopied(false), 1600);
   };
-  const toRoom = () => document.getElementById("ruang-sapa")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  const toRoom = (e) => go("chat", e);
   return (
     <>
       <PageHead title={T.nav.contact} sub={T.contactSub} />
@@ -454,13 +454,17 @@ function ContactPage({ T }) {
           </div>
         </div>
       </section>
+    </>
+  );
+}
 
-      <hr className="rule" />
-
-      <section id="ruang-sapa" className="sapa-sec">
-        <SecTitle icon={MessagesSquare} title={T.sapa.title} sub={T.sapa.sub} i={9} />
-        <SapaRoom T={T} awake={wib.awake} />
-      </section>
+// Halaman Ruang Sapa (menu sendiri di navigasi, di bawah Kontak)
+function ChatPage({ T }) {
+  const wib = useWib();
+  return (
+    <>
+      <PageHead title={T.nav.chat} sub={T.sapa.sub} />
+      <SapaRoom T={T} awake={wib.awake} />
     </>
   );
 }
@@ -560,7 +564,7 @@ function SapaRoom({ T, awake }) {
   const count = total ? c.count.replace("{n}", total) : null;
 
   return (
-    <div className="sapa rv" style={{ "--i": 10 }}>
+    <div className="sapa rv" style={{ "--i": 1 }}>
       <aside className="sapa-side">
         <div className="sapa-brand">
           <span className="sapa-logo"><MessagesSquare size={18} /></span>
@@ -934,6 +938,7 @@ export default function Portfolio() {
             {page === "projects" && <ProjectsPage {...pageProps} />}
             {page === "dashboard" && <Dashboard {...pageProps} PageHead={PageHead} />}
             {page === "contact" && <ContactPage {...pageProps} />}
+            {page === "chat" && <ChatPage {...pageProps} />}
           </div>
           <footer className={`mobile-foot${layout === "top" ? " show" : ""}`}>© 2026 {site.name}. {T.rights}</footer>
         </main>
