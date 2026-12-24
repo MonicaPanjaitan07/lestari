@@ -250,6 +250,15 @@ export const experience = [
 // kind: "official" = sertifikat resmi, "course" = mini course / bootcamp (tab terpisah)
 export const achievements = [
   {
+    key: "automation-hackathon", kind: "official", type: "competition",
+    title: { id: "Peserta Automation Hackathon 2026", en: "Participant, Automation Hackathon 2026" },
+    issuer: "ONE Indonesia × UiPath × Indosat Ooredoo Hutchison",
+    code: "473/ONE-SERTIF/XII/2026",
+    tags: ["UiPath", "RPA", "Automation"],
+    date: { id: "Desember 2026", en: "December 2026" },
+    img: "/certificates/automation-hackathon.jpg", pdf: "/certificates/automation-hackathon.pdf",
+  },
+  {
     key: "dicoding-python", kind: "official", type: "cert",
     title: "Memulai Pemrograman dengan Python",
     issuer: "Dicoding Indonesia",
@@ -271,7 +280,7 @@ export const achievements = [
     valid: { id: "14 November 2029", en: "November 14, 2029" },
     img: "/certificates/aws.jpg", pdf: "/certificates/aws.pdf",
     verify: "https://aws.amazon.com/verification",
-    hotspot: [26.5, 72.8, 39, 5.6], // posisi tulisan link di gambar (kiri, atas, lebar, tinggi dalam %)
+    hotspot: [60, 55, 31.5, 25], // QR + link verifikasi di gambar (kiri, atas, lebar, tinggi dalam %)
   },
   {
     key: "dicoding-kiro", kind: "official", type: "cert",
