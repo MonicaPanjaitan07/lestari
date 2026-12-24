@@ -13,10 +13,10 @@ import Dashboard from "./Dashboard";
 import { TikTokIcon, WhatsAppIcon } from "./BrandIcons";
 import {
   site, socials, ui, about, languages, education, experience, achievements, achievementTypes,
-  skills, interests, projects, homeFeatured,
+  skillGroups, skills, interests, projects,
 } from "./data";
 
-const PAGES = ["home", "projects", "about", "achievements", "contact", "dashboard", "chat"];
+const PAGES = ["home", "about", "dashboard", "achievements", "projects", "contact", "chat"];
 const NAV_ICON = { home: Home, about: User, achievements: Award, projects: FolderGit2, dashboard: LayoutGrid, contact: Mail, chat: MessagesSquare };
 const THEMES = [["light", Sun], ["dark", Moon], ["nature", Leaf]];
 const SOCIAL_ICON = { email: Mail, whatsapp: WhatsAppIcon, linkedin: Linkedin, github: Github, instagram: Instagram, tiktok: TikTokIcon };
@@ -81,106 +81,67 @@ function Logo({ src, name }) {
 
 /* ───────── Halaman ───────── */
 
-function SkillIcon({ s }) {
-  if (s.icon) return <img src={`${DEVICON}${s.icon}.svg`} alt="" className={s.invert ? "invert" : ""} loading="lazy" />;
-  const I = SKILL_ICON[s.lucide];
-  return I ? <span className="skill-ic" style={{ "--sc": s.color }}><I size={13} strokeWidth={2.2} /></span> : <span className="skill-dot" />;
-}
-
-function HomePage({ T, L, go, openCert, openProject }) {
-  const H = T.home;
-  const byKey = (k) => projects.find((p) => p.key === k);
-  const featured = homeFeatured.projects.map(byKey).filter(Boolean);
-  const certs = homeFeatured.certs.map((k) => achievements.find((c) => c.key === k)).filter(Boolean);
-  const daily = skills.filter((s) => s.group === "tools");
+function HomePage({ T, L, go, openCert }) {
+  const [filter, setFilter] = useState("all");
+  const groups = ["all", ...Object.keys(skillGroups)];
+  const count = (g) => (g === "all" ? skills.length : skills.filter((s) => s.group === g).length);
+  const shown = filter === "all" ? skills : skills.filter((s) => s.group === filter);
 
   return (
     <>
-      <section className="hm-hero">
-        <div className="hm-copy">
-          <p className="hm-hi hi">{T.hi}<NameIcon /></p>
-          <h1 className="hm-title">{H.title}</h1>
-          <p className="hm-intro">{H.intro}</p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn solid" onClick={(e) => go("projects", e)}>{H.seeWork}</a>
-            {site.cv && <a className="btn" href={site.cv} download><FileDown size={15} /> {H.cv}</a>}
-          </div>
-          <p className="hm-where"><MapPin size={14} /> {site.location}</p>
+      <section className="hero">
+        <div className="hero-top rv" style={{ "--i": 0 }}>
+          <h1 className="hi">{T.hi}<NameIcon /></h1>
+          {site.cv && <a className="btn" href={site.cv} download><FileDown size={15} /> CV</a>}
         </div>
-        <div className="hm-stage">
-          {homeFeatured.stage.map((x) => {
-            const p = byKey(x.project);
-            return (
-              <button key={x.src} className={`hm-shot ${x.cls}`} onClick={() => openProject(p)} aria-label={`${T.details}: ${p.title}`}>
-                <img src={x.src} alt="" />
-                <span>{p.title}</span>
-              </button>
-            );
-          })}
+        <ul className="hero-meta rv" style={{ "--i": 1 }}>
+          <li><MapPin size={14} /> {site.location}</li>
+          <li><GraduationCap size={14} /> {L(site.role)}</li>
+        </ul>
+        <p className="headline rv" style={{ "--i": 1 }}>{site.headline}</p>
+        <p className="hero-intro rv" style={{ "--i": 2 }}>{T.intro}</p>
+        <div className="hero-actions rv" style={{ "--i": 3 }}>
+          <a href="#contact" className="btn solid" onClick={(e) => go("contact", e)}>{T.contactMe} <ArrowRight size={15} /></a>
+          <a href="#about" className="btn" onClick={(e) => go("about", e)}>{T.nav.about}</a>
         </div>
       </section>
 
-      <section className="hm-sec">
-        <div className="hm-head">
-          <h2>{H.work}</h2>
-          <a href="#projects" className="link" onClick={(e) => go("projects", e)}>{H.allWork}</a>
-        </div>
-        <div className="hm-work">
-          {featured.map((p) => (
-            <article key={p.key} className="hm-proj">
-              <button className="hm-cover" onClick={() => openProject(p)} aria-label={`${T.details}: ${p.title}`}><img src={p.image} alt="" loading="lazy" /></button>
-              <div className="hm-ptext">
-                <h3>{p.title}</h3>
-                <p>{L(p.short)}</p>
-                {p.proof && <p className="hm-proof"><Check size={16} /> {L(p.proof)}</p>}
-                <p className="hm-role">{p.role}, {p.stack.slice(0, 4).join(", ")}</p>
-                <div className="proj-links">
-                  <button className="btn small" onClick={() => openProject(p)}>{T.details}</button>
-                  {p.demo && <a className="btn small" href={p.demo} {...ext}><Globe size={14} /> {T.visit}</a>}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <hr className="rule" />
 
-      <section className="hm-sec">
-        <div className="hm-head"><h2>{H.how}</h2></div>
-        <div className="hm-how">
-          {H.steps.map((st) => (
-            <div key={st.name} className="hm-step">
-              <h3>{st.name}</h3>
-              <p>{st.text}</p>
-              <ul>{skills.filter((s) => st.groups.includes(s.group)).map((s) => <li key={L(s.name)}><SkillIcon s={s} /> {L(s.name)}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-        <p className="hm-daily">{H.daily} {daily.map((s) => s.name).join(", ")}.</p>
-      </section>
-
-      <section className="hm-sec">
-        <div className="hm-head">
-          <h2>{H.certs}</h2>
-          <a href="#achievements" className="link" onClick={(e) => go("achievements", e)}>{H.allCerts.replace("{n}", achievements.length)}</a>
-        </div>
-        <div className="hm-certs">
-          {certs.map((c) => (
-            <button key={c.key} onClick={() => openCert(c)}>
-              <span className="hm-cimg"><img src={c.img} alt="" loading="lazy" /></span>
-              <strong>{L(c.title)}</strong>
-              <small>{c.issuer}, {L(c.date)}</small>
+      <section>
+        <SecTitle icon={Code2} title={T.skills} sub={T.skillsSub} i={4} />
+        <div className="chips rv" style={{ "--i": 5 }} role="tablist">
+          {groups.map((g) => (
+            <button key={g} role="tab" aria-selected={filter === g} className={`chip${filter === g ? " on" : ""}`} onClick={() => setFilter(g)}>
+              {g === "all" ? T.all : L(skillGroups[g])} <small>{count(g)}</small>
             </button>
           ))}
         </div>
+        <ul className="skills rv" style={{ "--i": 6 }} key={filter}>
+          {shown.map((s, i) => (
+            <li key={L(s.name)} style={{ "--j": i }}>
+              {s.icon
+                ? <img src={`${DEVICON}${s.icon}.svg`} alt="" className={s.invert ? "invert" : ""} loading="lazy" />
+                : s.lucide && SKILL_ICON[s.lucide]
+                  ? (() => { const I = SKILL_ICON[s.lucide]; return <span className="skill-ic" style={{ "--sc": s.color }}><I size={13} strokeWidth={2.2} /></span>; })()
+                  : <span className="skill-dot" />}
+              {L(s.name)}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="hm-end">
-        <h2>{H.endTitle}</h2>
-        <p>{H.endText}</p>
-        <div className="hero-actions">
-          <a className="btn solid" href={`mailto:${site.email}`}><Mail size={15} /> {T.socialCta.email}</a>
-          <a className="btn" href={socials.find((x) => x.key === "linkedin").href} {...ext}><Linkedin size={15} /> LinkedIn</a>
-          <a className="btn" href="#contact" onClick={(e) => go("contact", e)}>{H.otherContact}</a>
+      <hr className="rule" />
+
+      <section>
+        <div className="sec-row">
+          <SecTitle icon={Trophy} title={T.latest} sub={T.latestSub} i={7} />
+          <a href="#achievements" className="link rv" style={{ "--i": 7 }} onClick={(e) => go("achievements", e)}>
+            {T.seeAll} <ArrowRight size={14} />
+          </a>
+        </div>
+        <div className="cert-grid">
+          {achievements.filter((c) => c.kind === "official").slice(0, 3).map((c, i) => <CertCard key={c.key} c={c} L={L} T={T} onOpen={openCert} i={8 + i} />)}
         </div>
       </section>
     </>
@@ -191,9 +152,7 @@ function AboutPage({ T, L, lang }) {
   return (
     <>
       <PageHead title={T.nav.about} sub={T.aboutSub} />
-      <section className="ab-top">
-        <img className="ab-photo rv" src={site.photo} alt={site.name} width="765" height="1024" />
-        <div className="about-text">
+      <section className="about-text">
         {about[lang].map((p, i) => (
           <Fragment key={i}>
             <p className="rv" style={{ "--i": i + 1 }}>{p}</p>
@@ -201,7 +160,6 @@ function AboutPage({ T, L, lang }) {
         ))}
         <p className="rv" style={{ "--i": about[lang].length + 1 }}>{T.regards}</p>
         <p className="signature rv" style={{ "--i": about[lang].length + 2 }}>Lestari</p>
-        </div>
       </section>
 
       <hr className="rule" />
@@ -250,6 +208,7 @@ function AboutPage({ T, L, lang }) {
             {languages.map((l, i) => (
               <div key={i} className="lang rv" style={{ "--i": 13 + i }}>
                 <div className="lang-top"><strong>{L(l.name)}</strong><span>{L(l.level)}</span></div>
+                <div className="bar"><i style={{ "--w": `${l.pct}%` }} /></div>
               </div>
             ))}
           </div>
@@ -398,7 +357,8 @@ function ProjectModal({ p, T, L, onClose }) {
   );
 }
 
-function ProjectsPage({ T, L, openProject: setOpen }) {
+function ProjectsPage({ T, L }) {
+  const [open, setOpen] = useState(null);
   return (
     <>
       <PageHead title={T.nav.projects} sub={T.projSub} />
@@ -412,10 +372,9 @@ function ProjectsPage({ T, L, openProject: setOpen }) {
               <span className="proj-hover">{T.details} <ArrowUpRight size={14} /></span>
             </button>
             <div className="proj-body">
+              <p className="proj-label">{L(p.label)} · {p.role}</p>
               <h3>{p.title}</h3>
-              <p className="proj-by">{L(p.label)} · {p.role}</p>
               <p>{L(p.short)}</p>
-              {p.proof && <p className="hm-proof"><Check size={16} /> {L(p.proof)}</p>}
               <div className="tags">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
               <div className="proj-links">
                 <button className="btn solid small" onClick={() => setOpen(p)}>{T.details}</button>
@@ -426,6 +385,7 @@ function ProjectsPage({ T, L, openProject: setOpen }) {
           </article>
         ))}
       </div>
+      {open && typeof document !== "undefined" && createPortal(<ProjectModal p={open} T={T} L={L} onClose={() => setOpen(null)} />, document.body)}
     </>
   );
 }
@@ -704,7 +664,6 @@ export default function Portfolio() {
   const [layout, setLayout] = useState("side");
   const [drawer, setDrawer] = useState(false);
   const [cert, setCert] = useState(null);
-  const [proj, setProj] = useState(null);
   const [photo, setPhoto] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef(null);
@@ -744,18 +703,29 @@ export default function Portfolio() {
 
   useEffect(() => { document.title = `${page === "home" ? "" : `${T.nav[page]} | `}${site.name}`; }, [page, T]);
 
-  // Musik hanya diputar kalau tombol musik diklik (tidak otomatis).
+  // Musik langsung diputar saat web dibuka. Kalau browser memblokir autoplay,
+  // musik mulai pada sentuhan/klik/scroll/tombol pertama di mana saja.
   useEffect(() => {
-    const a = new Audio();
-    a.src = site.music; a.loop = true; a.volume = 0.5; a.preload = "none"; audio.current = a;
+    const a = new Audio(site.music);
+    a.loop = true; a.volume = 0.5; a.preload = "auto"; audio.current = a;
     a.addEventListener("play", () => setPlaying(true));
     a.addEventListener("pause", () => setPlaying(false));
-    return () => a.pause();
+    const events = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
+    const unlock = (ev) => {
+      if (ev?.target?.closest?.(".fab-music")) return; // tombol musik ditangani sendiri
+      events.forEach((ev) => window.removeEventListener(ev, unlock, true));
+      if (store.get("music") !== "off" && a.paused) a.play().catch(() => {});
+    };
+    if (store.get("music") !== "off") {
+      a.play().catch(() => events.forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true })));
+    }
+    return () => { events.forEach((ev) => window.removeEventListener(ev, unlock, true)); a.pause(); };
   }, []);
   const toggleMusic = async (e) => {
     e?.stopPropagation();
     const a = audio.current;
-    if (!a.paused) return a.pause();
+    if (!a.paused) { a.pause(); store.set("music", "off"); return; }
+    store.set("music", "on");
     try { await a.play(); } catch {}
   };
 
@@ -888,7 +858,7 @@ export default function Portfolio() {
     </div>
   );
 
-  const pageProps = { T, L, lang, go, openCert: setCert, openProject: setProj };
+  const pageProps = { T, L, lang, go, openCert: setCert };
 
   return (
     <>
@@ -953,8 +923,6 @@ export default function Portfolio() {
           <footer className={`mobile-foot${layout === "top" ? " show" : ""}`}>© 2026 {site.name}. {T.rights}</footer>
         </main>
       </div>
-
-      {proj && createPortal(<ProjectModal p={proj} T={T} L={L} onClose={() => setProj(null)} />, document.body)}
 
       {cert && (
         <div className="modal" role="dialog" aria-modal="true" aria-label={L(cert.title)} onClick={() => setCert(null)}>
