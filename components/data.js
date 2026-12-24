@@ -19,7 +19,7 @@ export const site = {
   email: "monikaapanjaitan07@gmail.com",
   whatsapp: "6281717377269",
   chatText: "Halo Lestari, aku lihat portofoliomu dan mau ngobrol!",
-  music: "/music/bye-ariana.mp3", // lagu latar, langsung diputar saat web dibuka
+  music: "/music/bye-ariana.mp3", // lagu latar, diputar kalau tombol musik diklik
   cv: "/cv-monica-putri-lestari-panjaitan.pdf", // file CV di folder public (kosongkan "" untuk menyembunyikan tombol)
 };
 
@@ -50,6 +50,24 @@ export const ui = {
       languages: "Bahasa yang sering dipakai", recent: "Repositori terbaru", updated: "diperbarui",
     },
     hi: "Halo, aku Monica",
+    // Teks halaman Beranda
+    home: {
+      title: "Aku merancang, membangun, dan menguji aplikasi.",
+      intro: "Mahasiswa Teknologi Informasi di Institut Teknologi Del. Aku terbiasa mengerjakan satu aplikasi dari desain di Figma, kodenya, sampai pengujiannya. Sekarang aku sedang mencari tempat magang.",
+      seeWork: "Lihat proyek", cv: "Unduh CV",
+      work: "Proyek pilihan", allWork: "Lihat semua proyek",
+      how: "Cara aku mengerjakannya",
+      steps: [
+        { name: "Merancang", text: "Mulai dari alur dan prototipe di Figma, supaya jelas sebelum ditulis kodenya.", groups: ["design"] },
+        { name: "Membangun", text: "Web dan database, paling sering dengan Laravel atau Next.js.", groups: ["web", "data"] },
+        { name: "Menguji dan mengotomasi", text: "Fitur utama dites dulu, dan pekerjaan berulang diserahkan ke robot.", groups: ["testing", "auto"] },
+      ],
+      daily: "Alat sehari-hari:",
+      certs: "Sertifikasi", allCerts: "Lihat semua ({n})",
+      endTitle: "Ada tempat magang untukku?",
+      endText: "Ceritakan posisinya lewat email atau LinkedIn. Aku juga senang diajak ngobrol soal proyek.",
+      otherContact: "Kontak lainnya",
+    },
     intro: "Mahasiswa Teknologi Informasi di Institut Teknologi Del yang fokus di Full-Stack Development, UI/UX Design, dan Software Quality Assurance. Lewat proyek tim, pelatihan, dan kompetisi, aku memadukan desain dan kemampuan teknis untuk membuat solusi digital yang mudah dipakai. Saat ini sedang mencari kesempatan magang.",
     contactMe: "Hubungi aku",
     skills: "Keahlian", skillsSub: "Teknologi dan alat yang aku gunakan.",
@@ -118,6 +136,23 @@ export const ui = {
       languages: "Most used languages", recent: "Recent repositories", updated: "updated",
     },
     hi: "Hi, I'm Monica",
+    home: {
+      title: "I design, build, and test apps.",
+      intro: "Information Technology student at Institut Teknologi Del. I'm used to taking one app all the way from the Figma design to the code and the testing. Right now I'm looking for an internship.",
+      seeWork: "See projects", cv: "Download CV",
+      work: "Selected projects", allWork: "See all projects",
+      how: "How I work",
+      steps: [
+        { name: "Design", text: "I start with flows and prototypes in Figma, so things are clear before any code.", groups: ["design"] },
+        { name: "Build", text: "Web and databases, most often with Laravel or Next.js.", groups: ["web", "data"] },
+        { name: "Test and automate", text: "Main features get tested first, and repetitive work goes to a robot.", groups: ["testing", "auto"] },
+      ],
+      daily: "Everyday tools:",
+      certs: "Certifications", allCerts: "See all ({n})",
+      endTitle: "Have an internship for me?",
+      endText: "Tell me about the role by email or LinkedIn. I'm also happy to talk about projects.",
+      otherContact: "Other ways to reach me",
+    },
     intro: "Information Technology student at Del Institute of Technology focused on Full-Stack Development, UI/UX Design and Software Quality Assurance. Through team projects, training programs and competitions, I combine design and technical skills to build digital solutions that are easy to use. Currently looking for an internship.",
     contactMe: "Contact me",
     skills: "Skills", skillsSub: "Technologies and tools I work with.",
@@ -424,12 +459,25 @@ export const interests = [
   { id: "Analisis Data", en: "Data Analysis" }, "Machine Learning", "Cyber Security", "Cloud (AWS)",
 ];
 
+// Isi Beranda: urutan proyek pilihan, sertifikat, dan gambar di bagian paling atas (pakai "key" masing-masing).
+export const homeFeatured = {
+  projects: ["antrekita", "invoiceguard", "pardede"],
+  certs: ["aws", "oracle-oci-ai", "oracle"],
+  stage: [
+    { project: "antrekita", src: "/projects/antrekita-beranda.png", cls: "web" },
+    { project: "invoiceguard", src: "/projects/invoiceguard-ringkasan.png", cls: "dialog" },
+    { project: "antrekita", src: "/projects/antrekita-app-1.png", cls: "phone-a" },
+    { project: "pardede", src: "/projects/pardede-app-3.png", cls: "phone-b" },
+  ],
+};
+
 // Proyek. image = gambar sampul kartu. screens = tampilan UI (kind: "phone" atau "web"). team = foto anggota kelompok.
 // Semua gambar ada di public/projects.
 export const projects = [
   {
     key: "antrekita",
     title: "AntreKita",
+    proof: { id: "Dibuat sendiri dari desain sampai deploy, dan bisa langsung dicoba.", en: "Built solo from design to deployment, and live to try." }, // bukti singkat di kartu
     label: { id: "Proyek pribadi · 2026", en: "Personal project · 2026" },
     role: "Full-stack Developer",
     short: {
@@ -470,6 +518,7 @@ export const projects = [
   {
     key: "invoiceguard",
     title: "InvoiceGuard",
+    proof: { id: "Uji coba 8 invoice: semua 4 masalah tertangkap dalam 155 detik.", en: "Tested on 8 invoices: all 4 problems caught in 155 seconds." }, // bukti singkat di kartu
     label: { id: "Automation Hackathon · 2026", en: "Automation Hackathon · 2026" },
     role: "RPA Developer",
     short: {
@@ -512,6 +561,7 @@ export const projects = [
   {
     key: "pardede",
     title: "Pardede Catering App",
+    proof: { id: "Dipresentasikan di pameran proyek kampus IT Del.", en: "Presented at the IT Del campus project exhibition." }, // bukti singkat di kartu
     label: { id: "Proyek Akhir · 2026", en: "Final Project · 2026" },
     role: "UI/UX Designer, Developer & Tester",
     short: {
